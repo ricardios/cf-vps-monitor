@@ -62,6 +62,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          echo "Node version: $(node --version)"
           echo "Running verify-release-assets.mjs with version: $AGENT_VERSION"
           if ! AGENT_VERSION_TAG_PATH="$(node scripts/verify-release-assets.mjs --version-path "$AGENT_VERSION" 2>&1)"; then
             echo "ERROR: verify-release-assets.mjs failed with exit code $?"
