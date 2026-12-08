@@ -27,9 +27,6 @@ jobs:
     defaults:
       run:
         working-directory: agent
-    env:
-      CGO_ENABLED: '0'
-      AGENT_VERSION: ${{ inputs.version }}
     steps:
       - name: Checkout
         uses: actions/checkout@v5
