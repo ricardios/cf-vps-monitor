@@ -53,7 +53,11 @@ jobs:
         run: |
           set -euo pipefail
           echo "Running verify-release-assets.mjs with version: $AGENT_VERSION"
-          AGENT_VERSION_TAG_PATH="$(node scripts/verify-release-assets.mjs --version-path "$AGENT_VERSION")"
+          if ! AGENT_VERSION_TAG_PATH="$(node scripts/verify-release-assets.mjs --version-path "$AGENT_VERSION" 2>&1)"; then
+            echo "ERROR: verify-release-assets.mjs failed with exit code $?"
+            echo "Output: $AGENT_VERSION_TAG_PATH"
+            exit 1
+          fi
           echo "Version path: $AGENT_VERSION_TAG_PATH"
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           if git ls-remote --exit-code --tags origin "refs/tags/${AGENT_VERSION}" >/dev/null; then
