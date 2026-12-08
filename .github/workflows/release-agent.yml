@@ -46,6 +46,12 @@ jobs:
           go-version: '1.22'
           cache-dependency-path: agent/go.sum
 
+      - name: Check script exists
+        run: |
+          echo "Checking if script exists..."
+          ls -la scripts/verify-release-assets.mjs
+          file scripts/verify-release-assets.mjs
+
       - name: Validate immutable release version
         env:
           GH_TOKEN: ${{ github.token }}
