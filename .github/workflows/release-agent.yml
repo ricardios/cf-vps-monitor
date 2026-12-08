@@ -56,13 +56,23 @@ jobs:
           ls -la scripts/verify-release-assets.mjs
           file scripts/verify-release-assets.mjs
 
+      - name: Test Node.js
+        run: |
+          echo "Node version: $(node --version)"
+          echo "Testing simple script..."
+          node -e "console.log('Node.js works')"
+
+      - name: Test verify-release-assets.mjs directly
+        run: |
+          echo "Testing verify-release-assets.mjs with v1.0.0..."
+          node scripts/verify-release-assets.mjs --version-path "v1.0.0"
+
       - name: Validate immutable release version
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
-          echo "Node version: $(node --version)"
           echo "Running verify-release-assets.mjs with version: $AGENT_VERSION"
           if ! AGENT_VERSION_TAG_PATH="$(node scripts/verify-release-assets.mjs --version-path "$AGENT_VERSION" 2>&1)"; then
             echo "ERROR: verify-release-assets.mjs failed with exit code $?"
