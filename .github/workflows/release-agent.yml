@@ -43,7 +43,7 @@ jobs:
       - name: Setup Go
         uses: actions/setup-go@v6
         with:
-          go-version: '1.22'
+          go-version-file: agent/go.mod
           cache-dependency-path: agent/go.sum
 
       - name: Check script exists
