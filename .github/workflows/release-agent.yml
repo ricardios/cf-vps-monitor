@@ -49,6 +49,10 @@ jobs:
       - name: Check script exists
         run: |
           echo "Checking if script exists..."
+          echo "PWD: $PWD"
+          echo "GITHUB_WORKSPACE: $GITHUB_WORKSPACE"
+          ls -la
+          ls -la scripts/
           ls -la scripts/verify-release-assets.mjs
           file scripts/verify-release-assets.mjs
 
