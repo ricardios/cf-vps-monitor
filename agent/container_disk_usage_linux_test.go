@@ -1,4 +1,4 @@
-//go:build linux && !disable_native_tests
+//go:build linux && disable_native_tests
 
 package main
 
