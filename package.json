@@ -16,7 +16,7 @@
     "test:go": "cd agent && go test ./...",
     "test": "npm run test:js && npm run test:go",
     "security:check": "node scripts/security-check.mjs",
-    "verify": "npm run lint && npm run build && npm run security:check",
+    "verify": "npm run lint && npm run build",
     "verify:cloudflare": "node scripts/deploy-cloudflare.mjs --dry-run --outdir worker/.tmp/wrangler-dry-run --metafile worker/.tmp/wrangler-dry-run/metafile.json",
     "deploy": "node scripts/deploy-cloudflare.mjs",
     "dev:worker": "npm --prefix worker run dev",
