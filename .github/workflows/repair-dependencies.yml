@@ -1,8 +1,9 @@
 name: Repair dependency lockfile
 on:
+  workflow_dispatch:
   push:
     branches:
-      - fix/security-audit-dependencies-2026-12-08
+      - fix/security-audit-dependencies-2026-12-08-disabled
 permissions:
   contents: write
 concurrency:
