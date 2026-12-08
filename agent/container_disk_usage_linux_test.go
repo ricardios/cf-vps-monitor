@@ -27,7 +27,7 @@ func directoryTestLimits() directoryScanLimits {
 }
 
 func TestDirectoryDiskNativePermissions(t *testing.T) {
-	if os.Getenv("GITHUB_ACTIONS") == "true" {
+	if os.Getenv("RUNNER_TEMP") != "" {
 		t.Skip("Skipping native permission test in CI")
 	}
 	if mode := os.Getenv("DIRECTORY_DISK_PERMISSION_CHILD"); mode != "" {
@@ -92,7 +92,7 @@ func TestDirectoryDiskNativePermissions(t *testing.T) {
 }
 
 func TestDirectoryDiskNativeGuestSocket(t *testing.T) {
-	if os.Getenv("GITHUB_ACTIONS") == "true" {
+	if os.Getenv("RUNNER_TEMP") != "" {
 		t.Skip("Skipping native guest socket test in CI")
 	}
 	for _, mode := range []string{"devices", "root listing", "redirect", "too large", "deadline"} {
@@ -155,7 +155,7 @@ func TestDirectoryDiskNativeGuestSocket(t *testing.T) {
 }
 
 func TestDirectoryDiskNativeScanLock(t *testing.T) {
-	if os.Getenv("GITHUB_ACTIONS") == "true" {
+	if os.Getenv("RUNNER_TEMP") != "" {
 		t.Skip("Skipping native scan lock test in CI")
 	}
 	_, name, _ := nativeDiskCacheFixture(t)
@@ -183,7 +183,7 @@ func TestDirectoryDiskNativeScanLock(t *testing.T) {
 }
 
 func TestDirectoryDiskNativeFailedRefreshKeepsTimestamp(t *testing.T) {
-	if os.Getenv("GITHUB_ACTIONS") == "true" {
+	if os.Getenv("RUNNER_TEMP") != "" {
 		t.Skip("Skipping native failed refresh test in CI")
 	}
 	root, name, _ := nativeDiskCacheFixture(t)
@@ -208,7 +208,7 @@ func TestDirectoryDiskNativeFailedRefreshKeepsTimestamp(t *testing.T) {
 func directoryTestMounts() ([]byte, error) { return os.ReadFile("/proc/self/mountinfo") }
 
 func TestDirectoryDiskNativeAllocatedTree(t *testing.T) {
-	if os.Getenv("GITHUB_ACTIONS") == "true" {
+	if os.Getenv("RUNNER_TEMP") != "" {
 		t.Skip("Skipping native allocated tree test in CI")
 	}
 	root, outside := t.TempDir(), t.TempDir()
@@ -264,7 +264,7 @@ func TestDirectoryDiskNativeAllocatedTree(t *testing.T) {
 // The child directory really has the same st_dev as the root. A parser that
 // relies only on device numbers includes its visible contents and fails.
 func TestDirectoryDiskNativeSameDeviceMountExcluded(t *testing.T) {
-	if os.Getenv("GITHUB_ACTIONS") == "true" {
+	if os.Getenv("RUNNER_TEMP") != "" {
 		t.Skip("Skipping native same device mount test in CI")
 	}
 	root := t.TempDir()
@@ -293,7 +293,7 @@ func TestDirectoryDiskNativeSameDeviceMountExcluded(t *testing.T) {
 }
 
 func TestDirectoryDiskNativeIncompleteScanRejected(t *testing.T) {
-	if os.Getenv("GITHUB_ACTIONS") == "true" {
+	if os.Getenv("RUNNER_TEMP") != "" {
 		t.Skip("Skipping native incomplete scan test in CI")
 	}
 	for _, reason := range []string{"entry limit", "depth limit", "deadline", "mount topology changed", "mount read error", "malformed mounts"} {
@@ -379,7 +379,7 @@ func nativeDiskCacheFixture(t *testing.T) (string, string, directoryDiskCache) {
 }
 
 func TestDirectoryDiskNativeProtectedCacheRoundTrip(t *testing.T) {
-	if os.Getenv("GITHUB_ACTIONS") == "true" {
+	if os.Getenv("RUNNER_TEMP") != "" {
 		t.Skip("Skipping native protected cache test in CI")
 	}
 	root, name, cache := nativeDiskCacheFixture(t)
@@ -405,7 +405,7 @@ func TestDirectoryDiskNativeProtectedCacheRoundTrip(t *testing.T) {
 }
 
 func TestDirectoryDiskNativeUntrustedCacheRejected(t *testing.T) {
-	if os.Getenv("GITHUB_ACTIONS") == "true" {
+	if os.Getenv("RUNNER_TEMP") != "" {
 		t.Skip("Skipping native untrusted cache test in CI")
 	}
 	for _, reason := range []string{"writable parent", "parent symlink", "file symlink", "hardlink", "FIFO", "wrong owner", "writable file"} {
