@@ -27,8 +27,13 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v5
-        with:
-          path: .
+
+      - name: Debug workspace
+        run: |
+          echo "GITHUB_WORKSPACE: $GITHUB_WORKSPACE"
+          echo "PWD: $PWD"
+          ls -la
+          ls -la scripts/
 
       - name: Setup Node
         uses: actions/setup-node@v5
@@ -47,7 +52,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          echo "Running verify-release-assets.mjs with version: $AGENT_VERSION"
           AGENT_VERSION_TAG_PATH="$(node scripts/verify-release-assets.mjs --version-path "$AGENT_VERSION")"
+          echo "Version path: $AGENT_VERSION_TAG_PATH"
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           if git ls-remote --exit-code --tags origin "refs/tags/${AGENT_VERSION}" >/dev/null; then
             echo "Version ${AGENT_VERSION} already has a tag. Choose a new version; existing assets are immutable." >&2
