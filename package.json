@@ -33,7 +33,7 @@
     "@electric-sql/pglite": "0.5.8",
     "esbuild": "0.28.1",
     "miniflare": "4.20260730.0",
-    "undici": "7.28.0",
+    "undici": "7.30.1",
     "ws": "8.21.0"
   }
 }
