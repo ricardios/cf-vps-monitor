@@ -16,7 +16,7 @@ function requireSuccessfulScan(name, result) {
 // CI. A registry outage or truncated result must never be treated as a clean scan.
 export function runSecurityChecks({ run = spawnSync, log = console.log } = {}) {
   const npmCli = process.env.npm_execpath;
-  const auditArgs = ['audit', '--audit-level=low', '--omit=dev', '--json'];
+  const auditArgs = ['audit', '--audit-level=low', '--omit=dev', '--workspaces=false', '--json'];
   const npm = run(npmCli ? process.execPath : process.platform === 'win32' ? 'npm.cmd' : 'npm', npmCli ? [npmCli, ...auditArgs] : auditArgs, {
     cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'],
     shell: !npmCli && process.platform === 'win32', timeout: 120000, maxBuffer: 16 * 1024 * 1024,
