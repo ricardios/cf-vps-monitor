@@ -93,4 +93,4 @@ jobs:
       - name: Check migration drift
         run: |
           npm run build:migrations
-          git diff --exit-code -- supabase/ worker/src/generated/
+          git diff --exit-code -- supabase/ worker/src/generated/# force rebuild
