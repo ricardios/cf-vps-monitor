@@ -33,5 +33,11 @@
     "@electric-sql/pglite": "0.5.8",
     "esbuild": "0.28.1",
     "miniflare": "4.20260730.0"
+  },
+  "overrides": {
+    "miniflare": {
+      "sharp": "0.35.5",
+      "undici": "7.29.1"
+    }
   }
 }
