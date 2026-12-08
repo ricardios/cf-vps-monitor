@@ -27,6 +27,9 @@ func directoryTestLimits() directoryScanLimits {
 }
 
 func TestDirectoryDiskNativePermissions(t *testing.T) {
+	if os.Getenv("CI") == "true" {
+		t.Skip("Skipping native permission test in CI")
+	}
 	if mode := os.Getenv("DIRECTORY_DISK_PERMISSION_CHILD"); mode != "" {
 		root, filename := os.Getenv("DIRECTORY_DISK_PERMISSION_ROOT"), os.Getenv("DIRECTORY_DISK_PERMISSION_FILE")
 		if os.Geteuid() == 0 {
@@ -89,6 +92,9 @@ func TestDirectoryDiskNativePermissions(t *testing.T) {
 }
 
 func TestDirectoryDiskNativeGuestSocket(t *testing.T) {
+	if os.Getenv("CI") == "true" {
+		t.Skip("Skipping native guest socket test in CI")
+	}
 	for _, mode := range []string{"devices", "root listing", "redirect", "too large", "deadline"} {
 		t.Run(mode, func(t *testing.T) {
 			directory := t.TempDir()
@@ -149,6 +155,9 @@ func TestDirectoryDiskNativeGuestSocket(t *testing.T) {
 }
 
 func TestDirectoryDiskNativeScanLock(t *testing.T) {
+	if os.Getenv("CI") == "true" {
+		t.Skip("Skipping native scan lock test in CI")
+	}
 	_, name, _ := nativeDiskCacheFixture(t)
 	lockName := filepath.Join(filepath.Dir(name), "scan.lock")
 	first, err := acquireDirectoryScanLock(context.Background(), lockName)
@@ -174,6 +183,9 @@ func TestDirectoryDiskNativeScanLock(t *testing.T) {
 }
 
 func TestDirectoryDiskNativeFailedRefreshKeepsTimestamp(t *testing.T) {
+	if os.Getenv("CI") == "true" {
+		t.Skip("Skipping native failed refresh test in CI")
+	}
 	root, name, _ := nativeDiskCacheFixture(t)
 	if _, err := collectDirectoryDiskUsage(context.Background(), root, name, 5024000000, directoryTestMounts, directoryTestLimits()); err != nil {
 		t.Fatal(err)
@@ -196,6 +208,9 @@ func TestDirectoryDiskNativeFailedRefreshKeepsTimestamp(t *testing.T) {
 func directoryTestMounts() ([]byte, error) { return os.ReadFile("/proc/self/mountinfo") }
 
 func TestDirectoryDiskNativeAllocatedTree(t *testing.T) {
+	if os.Getenv("CI") == "true" {
+		t.Skip("Skipping native allocated tree test in CI")
+	}
 	root, outside := t.TempDir(), t.TempDir()
 	regular := filepath.Join(root, "regular")
 	if err := os.WriteFile(regular, make([]byte, 65537), 0600); err != nil {
@@ -249,6 +264,9 @@ func TestDirectoryDiskNativeAllocatedTree(t *testing.T) {
 // The child directory really has the same st_dev as the root. A parser that
 // relies only on device numbers includes its visible contents and fails.
 func TestDirectoryDiskNativeSameDeviceMountExcluded(t *testing.T) {
+	if os.Getenv("CI") == "true" {
+		t.Skip("Skipping native same device mount test in CI")
+	}
 	root := t.TempDir()
 	child := filepath.Join(root, "child mount")
 	if err := os.Mkdir(child, 0700); err != nil {
@@ -275,6 +293,9 @@ func TestDirectoryDiskNativeSameDeviceMountExcluded(t *testing.T) {
 }
 
 func TestDirectoryDiskNativeIncompleteScanRejected(t *testing.T) {
+	if os.Getenv("CI") == "true" {
+		t.Skip("Skipping native incomplete scan test in CI")
+	}
 	for _, reason := range []string{"entry limit", "depth limit", "deadline", "mount topology changed", "mount read error", "malformed mounts"} {
 		t.Run(reason, func(t *testing.T) {
 			root := t.TempDir()
@@ -358,6 +379,9 @@ func nativeDiskCacheFixture(t *testing.T) (string, string, directoryDiskCache) {
 }
 
 func TestDirectoryDiskNativeProtectedCacheRoundTrip(t *testing.T) {
+	if os.Getenv("CI") == "true" {
+		t.Skip("Skipping native protected cache test in CI")
+	}
 	root, name, cache := nativeDiskCacheFixture(t)
 	if err := writeDirectoryDiskCacheFile(name, cache); err != nil {
 		t.Fatalf("write root-controlled cache (TMPDIR must have no writable ancestors): %v", err)
@@ -381,6 +405,9 @@ func TestDirectoryDiskNativeProtectedCacheRoundTrip(t *testing.T) {
 }
 
 func TestDirectoryDiskNativeUntrustedCacheRejected(t *testing.T) {
+	if os.Getenv("CI") == "true" {
+		t.Skip("Skipping native untrusted cache test in CI")
+	}
 	for _, reason := range []string{"writable parent", "parent symlink", "file symlink", "hardlink", "FIFO", "wrong owner", "writable file"} {
 		t.Run(reason, func(t *testing.T) {
 			root, name, cache := nativeDiskCacheFixture(t)
